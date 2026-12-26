@@ -62,3 +62,27 @@ def test_missing_step(tmp_path):
     run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
 
     assert get_step_status("run002", 2) == "MISSING_STEP"
+
+
+def test_baseline_creation(tmp_path):
+    os.chdir(tmp_path)
+
+    create_screenshot("demo/run001", "001-login.png")
+
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    assert get_step_status("run001", 1) == "BASELINE_CREATED"
+
+
+def test_identical_images(tmp_path):
+    os.chdir(tmp_path)
+
+    # First run creates the baseline.
+    create_screenshot("demo/run001", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    # Second run has the same screenshot.
+    create_screenshot("demo/run002", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
+
+    assert get_step_status("run002", 1) == "PASS"
