@@ -86,3 +86,72 @@ def test_identical_images(tmp_path):
     run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
 
     assert get_step_status("run002", 1) == "PASS"
+
+
+def test_changed_images(tmp_path):
+    os.chdir(tmp_path)
+
+    # Create baseline image (black).
+    create_screenshot("demo/run001", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    # Create changed image (white).
+    os.makedirs("demo/run002", exist_ok=True)
+    image = np.full((100, 100, 3), 255, dtype=np.uint8)
+    cv2.imwrite("demo/run002/001-login.png", image)
+
+    run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
+
+    assert get_step_status("run002", 1) == "FAIL"
+
+
+def test_size_mismatch(tmp_path):
+    os.chdir(tmp_path)
+
+    # Baseline image: 100 x 100.
+    create_screenshot("demo/run001", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    # Actual image: 200 x 200.
+    os.makedirs("demo/run002", exist_ok=True)
+    image = np.zeros((200, 200, 3), dtype=np.uint8)
+    cv2.imwrite("demo/run002/001-login.png", image)
+
+    run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
+
+    assert get_step_status("run002", 1) == "SIZE_MISMATCH"
+
+
+    def test_corrupt_image(tmp_path):
+    os.chdir(tmp_path)
+
+    # Create baseline.
+    create_screenshot("demo/run001", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    # Create an invalid image file.
+    os.makedirs("demo/run002", exist_ok=True)
+
+    with open("demo/run002/001-login.png", "w") as file:
+        file.write("This is not a valid image")
+
+    run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
+
+    assert get_step_status("run002", 1) == "ERROR"
+
+
+    def test_empty_image(tmp_path):
+    os.chdir(tmp_path)
+
+    # Create baseline.
+    create_screenshot("demo/run001", "001-login.png")
+    run_comparison("login", "chrome", "1366x768", "run001", "demo/run001")
+
+    # Create an empty image file.
+    os.makedirs("demo/run002", exist_ok=True)
+
+    open("demo/run002/001-login.png", "w").close()
+
+    run_comparison("login", "chrome", "1366x768", "run002", "demo/run002")
+
+    assert get_step_status("run002", 1) == "ERROR"
