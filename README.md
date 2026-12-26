@@ -120,7 +120,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 ### Step 1: Prepare screenshots
 
