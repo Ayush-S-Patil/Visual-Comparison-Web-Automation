@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 
 # Load both images
-reference = cv2.imread("reference.png")
+reference = cv2.imread("reference.png") ##imread() loads img as numpy array
 actual = cv2.imread("actual.png")
 
 # Check images
