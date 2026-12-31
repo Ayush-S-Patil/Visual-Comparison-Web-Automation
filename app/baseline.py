@@ -22,7 +22,9 @@ def create_baseline(source_folder, baseline_folder):
         destination = os.path.join(baseline_folder, file)
 
         if os.path.isfile(source):
-            shutil.copy2(source, destination)
+            shutil.copy2(
+                source, destination
+            )  # used copy2() to preserve the act ss and copy the copy ss
 
 
 def find_baseline(baseline_folder):
@@ -32,4 +34,3 @@ def find_baseline(baseline_folder):
         return baseline_folder
 
     return None
-

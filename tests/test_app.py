@@ -122,7 +122,7 @@ def test_size_mismatch(tmp_path):
     assert get_step_status("run002", 1) == "SIZE_MISMATCH"
 
 
-    def test_corrupt_image(tmp_path):
+def test_corrupt_image(tmp_path):
     os.chdir(tmp_path)
 
     # Create baseline.
@@ -140,7 +140,7 @@ def test_size_mismatch(tmp_path):
     assert get_step_status("run002", 1) == "ERROR"
 
 
-    def test_empty_image(tmp_path):
+def test_empty_image(tmp_path):
     os.chdir(tmp_path)
 
     # Create baseline.

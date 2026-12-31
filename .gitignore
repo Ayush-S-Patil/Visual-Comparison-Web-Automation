@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 results.db
 cleanup_backup/
+prototype.py
